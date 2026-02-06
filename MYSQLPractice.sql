@@ -34,26 +34,12 @@ SELECT continent, avg(LifeExpectancy) FROM country GROUP BY continent;
 
 -- 9. List continents where the total population exceeds 500 million
 
--- Note to myself:
--- The following query is incorrect because WHERE cannot be used
--- to filter results produced by aggregate functions.
-
--- Rules to remember:
--- 1. WHERE filters individual rows (before grouping).
--- 2. HAVING filters grouped results (after aggregation).
--- 3. Use HAVING when filtering by SUM, AVG, COUNT, etc.
-
--- Incorrect:
-SELECT continent, SUM(population) AS total
-FROM country
-WHERE total > 500000000  -- Big NO ! 
-GROUP BY continent;
 
 -- Correct:
 SELECT continent, SUM(population) AS total
 FROM country
 GROUP BY continent
-HAVING total > 500000000;
+HAVING SUM(population)> 500000000;
 
 -- 10. Show how many languages are spoken in each country.
 
@@ -105,16 +91,7 @@ JOIN countrylanguage on countrylanguage.CountryCode=country.Code
 WHERE countrylanguage.Language="English" AND countrylanguage.IsOfficial="F";
 
 -- 18. Find countries that have more than **5 languages**.
--- https://stackoverflow.com/questions/74652959/does-using-having-in-sql-here-compute-an-aggregate-function-a-second-time
--- Comments:
-/* 
-Very important to remember: https://dbschema.com/blog/tutorials/sql-having-clause/?srsltid=AfmBOooKKDTBM_F72QWvujEKncJTlYrfwl_zvRE0npLRXxRPA4nZzljk
 
-Can I use HAVING without any aggregate functions?
-
-Technically, yes, some databases might allow this, but it's not standard practice. The purpose of HAVING is to filter aggregated results, so using it without aggregations can be confusing and misrepresents its intent.
-
-*/
 SELECT country.name AS countryName,count(countrylanguage.Language) AS NumbOfLang FROM country 
 JOIN countrylanguage on countrylanguage.CountryCode=country.Code GROUP BY countryName HAVING NumbOfLang>5 ;
 
