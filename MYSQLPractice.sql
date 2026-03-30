@@ -2,6 +2,7 @@ SELECT * FROM country;
 SELECT * FROM city; 
 SELECT * from countrylanguage;
 USE sakila;
+USE world;
 -- 1. Show all countries located in **Africa**.
 SELECT name As countryName,continent FROM country WHERE continent ="Africa"; 
 
@@ -99,7 +100,9 @@ SELECT country.name AS countryName,count(countrylanguage.Language) AS NumbOfLang
 JOIN countrylanguage on countrylanguage.CountryCode=country.Code 
 GROUP BY countryName HAVING COUNT(countrylanguage.Language)>5 ;
 
-
-
+-- 19. Show continents where the average city population is above **1 million**.(Try smaller number
+ 
+SELECT  country.Continent, avg(city.population) AS CityPopulationAvg FROM Country 
+JOIN city ON city.CountryCode = country.code GROUP  BY country.Continent HAVING avg(city.population) >222999;
 
 
